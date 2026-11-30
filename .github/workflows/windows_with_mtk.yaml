@@ -7,12 +7,15 @@ on:
         default: master
         required: true
       oq-ref:
-        type: choice
+        description: Branch of gem/oq-engine repository
+        default: master
         required: true
-        description: Branch of Openquake Engine
-        options:
-          - engine-3.23
-          - master
+#        type: choice
+#        required: true
+#        description: Branch of Openquake Engine
+#        options:
+#          - engine-3.23
+#          - master
   schedule:
     - cron: "05 08 * * *"
 jobs:
