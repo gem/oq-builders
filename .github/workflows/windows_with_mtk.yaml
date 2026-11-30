@@ -125,6 +125,9 @@ jobs:
           retention-days: 5
       - name: Test installation of oq-mbtk
         run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          Set-StrictMode -Version Latest
           $installRoot = "$env:LOCALAPPDATA\Programs\OpenQuake Engine"
           $env:GMT_LIBRARY_PATH = Join-Path $installRoot 'GMT\bin'
           $env:PATH = "$installRoot\python3;$installRoot\python3\Scripts"
