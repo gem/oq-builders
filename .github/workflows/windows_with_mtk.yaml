@@ -129,10 +129,15 @@ jobs:
           python.exe -V
           Set-Location $installRoot
           python.exe -m pip install pytest
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           pytest -vsx --color=yes --durations=10 .\oq-mbtk\openquake\cat
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           pytest -vsx --color=yes --durations=10 .\oq-mbtk\openquake\mbt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           pytest -vsx --color=yes --durations=10 .\oq-mbtk\openquake\smt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           pytest -vsx --color=yes --durations=10 .\oq-mbtk\openquake\wkf
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       #- name: Compare files of VMTK
       #  run: |
       #    $env:PATH="$env:LOCALAPPDATA\Programs\OpenQuake Engine\python3"
