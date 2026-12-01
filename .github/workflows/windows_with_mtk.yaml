@@ -90,6 +90,7 @@ jobs:
           $env:PATH += ";$env:LOCALAPPDATA\Programs\OpenQuake Engine\python3\Scripts"
           oq.exe engine --list-risk-calculations
       - name: Run oq webui console and curl for the standalone tools
+        id: webui_test
         timeout-minutes: 10
         run: |
           $env:PATH += ";$env:LOCALAPPDATA\Programs\OpenQuake Engine\python3\Scripts"
@@ -114,6 +115,12 @@ jobs:
           oq.exe engine --list-risk-calculations
           curl.exe -v -G http://127.0.0.1:8800/engine/1/outputs
           curl.exe -v --fail -G http://127.0.0.1:8800/engine/1/outputs
+      - name: Stop WebUI
+        if: ${{ always() && steps.webui_test.outcome != 'skipped' }}
+        run: |
+          $env:PATH += ";$env:LOCALAPPDATA\Programs\OpenQuake Engine\python3\Scripts"
+          oq.exe webui stop 127.0.0.1:8800
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Upload Artifact WebUI log
         uses: actions/upload-artifact@v4
         with:
