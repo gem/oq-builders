@@ -81,12 +81,12 @@ jobs:
           $PSNativeCommandUseErrorActionPreference = $true
           $env:PATH += ";$env:LOCALAPPDATA\Programs\OpenQuake Engine\python3\Scripts"
           oq.exe --version
-          oq.exe engine --run "https://downloads.openquake.org/jobs/M4_Exercise.zip"
+          oq.exe engine --run "https://raw.githubusercontent.com/gem/oq-engine/master/openquake/server/tests/data/classical.zip"
           Write-Host "Exit code $LastExitCode"
       - name: Display calcs
         run: |
           $env:PATH += ";$env:LOCALAPPDATA\Programs\OpenQuake Engine\python3\Scripts"
-          oq.exe engine --list-risk-calculations
+          oq.exe engine --list-hazard-calculations
       - name: Run oq webui console and curl for the standalone tools
         id: webui_test
         timeout-minutes: 10
@@ -110,7 +110,7 @@ jobs:
           curl.exe -X HEAD -I http://127.0.0.1:8800/taxonomy/
           curl.exe -X HEAD --fail -I http://127.0.0.1:8800/taxonomy/
           ping 127.0.0.1 -n 6 > null
-          oq.exe engine --list-risk-calculations
+          oq.exe engine --list-hazard-calculations
           curl.exe -v -G http://127.0.0.1:8800/engine/1/outputs
           curl.exe -v --fail -G http://127.0.0.1:8800/engine/1/outputs
       - name: Stop WebUI
