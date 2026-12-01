@@ -7,12 +7,15 @@ on:
         default: master
         required: true
       oq-ref:
-        type: choice
+        description: Branch of gem/oq-engine repository
+        default: master
         required: true
-        description: Branch of Openquake Engine
-        options:
-          - engine-3.23
-          - master
+#        type: choice
+#        required: true
+#        description: Branch of Openquake Engine
+#        options:
+#          - engine-3.23
+#          - master
   schedule:
     - cron: "05 08 * * *"
 jobs:
@@ -127,6 +130,9 @@ jobs:
           retention-days: 5
       - name: Test installation of oq-mbtk
         run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          Set-StrictMode -Version Latest
           $installRoot = "$env:LOCALAPPDATA\Programs\OpenQuake Engine"
           $env:GMT_LIBRARY_PATH = Join-Path $installRoot 'GMT\bin'
           $env:PATH = "$installRoot\python3;$installRoot\python3\Scripts"
@@ -142,6 +148,8 @@ jobs:
           pytest -vsx --color=yes --durations=10 -o faulthandler_timeout=120 .\oq-mbtk\openquake\smt
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           pytest -vsx --color=yes --durations=10 -o faulthandler_timeout=120 .\oq-mbtk\openquake\wkf
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          pytest -vsx --color=yes --durations=10 -o faulthandler_timeout=120 .\oq-mbtk\openquake\sub
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       #- name: Compare files of VMTK
       #  run: |
